@@ -1,0 +1,13 @@
+<Project>
+  <!-- The BTCPay reference graph can reach the same project with different
+       properties. Serialize project-reference builds so they cannot both
+       write the same output when Plugin Builder invokes dotnet publish. -->
+  <PropertyGroup>
+    <BuildInParallel>false</BuildInParallel>
+  </PropertyGroup>
+  <!-- The host app already requests 10.0.16. Common also needs the patched
+       package when restored separately (GHSA-ffhp-5cmr-mj35). -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'BTCPayServer.Common'">
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.16" />
+  </ItemGroup>
+</Project>

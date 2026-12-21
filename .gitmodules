@@ -1,0 +1,3 @@
+[submodule ".upstream/btcpayserver"]
+	path = .upstream/btcpayserver
+	url = https://github.com/btcpayserver/btcpayserver.git

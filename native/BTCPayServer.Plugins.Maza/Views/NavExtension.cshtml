@@ -1,0 +1,6 @@
+@using BTCPayServer.Client
+@model BTCPayServer.Components.MainNav.MainNavViewModel
+
+<li class="nav-item nav-item-sub" permission="@Policies.CanModifyStoreSettings">
+    <a layout-menu-item="maza-settings" asp-controller="UIStoresTri" asp-action="Settings" asp-route-storeId="@Model.Store.Id" text-translate="true">Maza</a>
+</li>

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <Product>MazaCoin</Product>
+    <Description>BTCPay Server plugin adding MazaCoin (MAZA) as a payment method.</Description>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../../.upstream/btcpayserver/BTCPayServer/BTCPayServer.csproj">
+      <Properties>StaticWebAssetsEnabled=false</Properties>
+      <Private>false</Private>
+      <ExcludeAssets>runtime;native;build;buildTransitive;contentFiles</ExcludeAssets>
+    </ProjectReference>
+    <ProjectReference Include="../Maza.InvoicePolicy/Maza.InvoicePolicy.csproj" />
+  </ItemGroup>
+  <!-- Plugin Builder packs the entire publish directory. The BTCPay host
+       supplies its own assemblies; match the tested CI package allowlist. -->
+  <Target Name="RestrictMazaPluginPublish" AfterTargets="ComputeFilesToPublish">
+    <ItemGroup>
+      <_MazaPluginPublish Include="@(ResolvedFileToPublish)"
+          Condition="'%(ResolvedFileToPublish.RelativePath)' == '$(AssemblyName).dll'
+                 Or '%(ResolvedFileToPublish.RelativePath)' == '$(AssemblyName).deps.json'
+                 Or '%(ResolvedFileToPublish.RelativePath)' == 'Maza.InvoicePolicy.dll'
+                 Or '%(ResolvedFileToPublish.RelativePath)' == 'Microsoft.Data.Sqlite.dll'
+                 Or '%(ResolvedFileToPublish.RelativePath)' == 'SQLitePCLRaw.batteries_v2.dll'
+                 Or '%(ResolvedFileToPublish.RelativePath)' == 'SQLitePCLRaw.core.dll'
+                 Or '%(ResolvedFileToPublish.RelativePath)' == 'SQLitePCLRaw.provider.e_sqlite3.dll'
+                 Or $([System.Text.RegularExpressions.Regex]::IsMatch('%(ResolvedFileToPublish.RelativePath)', '^runtimes[/\\][^/\\]+[/\\]native[/\\](lib)?e_sqlite3\.(dll|so|dylib)$'))" />
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" />
+      <ResolvedFileToPublish Include="@(_MazaPluginPublish)" />
+    </ItemGroup>
+  </Target>
+</Project>
