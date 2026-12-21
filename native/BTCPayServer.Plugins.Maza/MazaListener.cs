@@ -393,7 +393,7 @@ public class MazaListener : BackgroundService
         }
         try
         {
-            var block = await rpc.GetBlockAsync(blockHash, ct);
+            var block = await rpc.GetBlockAsync(blockHash, 1, ct);
             if (!block.TryGetProperty("height", out var h) || h.ValueKind != JsonValueKind.Number)
             {
                 return (blockHash, 0, 0, SettlementState.Unknown, false);
